@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Top-Up Analytics Dashboard</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>Top-Up Analytics Dashboard</h1>
+    
+    <h2>Top 5 Most Purchased Products</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Game</th>
+                <th>Purchase Count</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in top_products %}
+            <tr>
+                <td>{{ product.name }}</td>
+                <td>{{ product.game.name }}</td>
+                <td>{{ product.order_count }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Daily Revenue (Last 7 Days)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Revenue</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for day in daily_revenue %}
+            <tr>
+                <td>{{ day.created_at__date }}</td>
+                <td>₹{{ day.total_revenue }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Failed Payments ({{ current_month }})</h2>
+    <p>Total: {{ failed_payments }}</p>
+</body>
+</html>
